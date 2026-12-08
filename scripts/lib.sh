@@ -52,20 +52,44 @@ note() {
   printf '%s\n' "$1"
 }
 
+# 로그에 보일 명령: bash -c "..." 는 안쪽 명령만, 띄어쓰기·기호가 있는 값은 '...'로 감싼다
+shown_command() {
+  if [ "$1" = bash ] && [ "${2:-}" = -c ]; then
+    printf '%s' "$3"
+    return
+  fi
+  local arg out=""
+  for arg in "$@"; do
+    if [[ "$arg" =~ ^[A-Za-z0-9_./:=@%+,-]+$ ]]; then out+="$arg "; else out+="'$arg' "; fi
+  done
+  printf '%s' "${out% }"
+}
+
 # 명령을 실행하고 "$ 명령" + 출력을 화면과 로그에 남긴다
 _exec() {
-  local output code
+  local output code shown
+  shown="$(shown_command "$@")"
   output="$("$@" 2>&1)"
   code=$?
   [ "$code" -eq 141 ] && code=0   # | head 가 먼저 닫혀서 생기는 SIGPIPE는 성공으로 본다
   {
     echo '```text'
-    echo "\$ $*"
+    echo "\$ $shown"
     printf '%s\n' "$output" | mask
     echo '```'
     echo
   } >> "$LOG_FILE"
-  printf '$ %s\n%s\n' "$*" "$output" | mask
+  printf '$ %s\n%s\n' "$shown" "$output" | mask
+  # 테스트 출력의 "[결과] 통과/전체" 를 이 스크립트 요약에 더한다
+  local summary
+  summary="$(printf '%s\n' "$output" | grep -oE '\[결과\] [0-9]+/[0-9]+' | tail -1)"
+  if [ -n "$summary" ]; then
+    local passed total
+    passed="$(echo "$summary" | grep -oE '[0-9]+/' | tr -d /)"
+    total="$(echo "$summary" | grep -oE '/[0-9]+' | tr -d /)"
+    PASS_COUNT=$((PASS_COUNT + passed))
+    FAIL_COUNT=$((FAIL_COUNT + total - passed))
+  fi
   return "$code"
 }
 
