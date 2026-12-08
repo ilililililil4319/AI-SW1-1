@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="순수 HTML, CSS, JavaScript로 만든 반응형 포트폴리오 - GitHub API로 프로젝트를 불러옵니다.">
+  <title>ilililililil4319 | 포트폴리오</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="header" id="top">
+    <nav class="nav container" aria-label="주 메뉴">
+      <a class="nav__logo" href="#hero">HK<span class="nav__logo-dot">.</span></a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="메뉴 열기" aria-controls="nav-menu" aria-expanded="false">
+          <span class="hamburger__bar" aria-hidden="true"></span>
+          <span class="hamburger__bar" aria-hidden="true"></span>
+          <span class="hamburger__bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="hero__hello">Hello!</p>
+        <h1 class="hero__title" id="hero-title">
+          저는 <span class="hero__name">ilililililil4319</span>입니다.
+        </h1>
+        <p class="hero__typing">
+          <span class="sr-only">웹의 기초부터 차근차근 배우는 개발자</span>
+          <span class="typing" id="typing-text" aria-hidden="true">웹의 기초부터 차근차근 배우는 개발자</span><span class="typing__cursor" aria-hidden="true"></span>
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#projects">View Projects</a>
+          <a class="btn btn--outline" href="#contact">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about__inner">
+        <img class="about__photo" src="images/profile.svg" alt="노트북 앞에서 웃고 있는 개발자 일러스트 프로필" width="240" height="240">
+        <div class="about__text">
+          <h2 class="section__title" id="about-title">About Me</h2>
+          <p>
+            코디세이 AI/SW 과정에서 터미널, Git, Docker, Python을 거쳐 이제 웹을 배우고 있습니다.
+            비전공자로 시작했기 때문에 <strong>"왜 이렇게 동작하는지"</strong>를 끝까지 확인하는 습관을 가지고 있습니다.
+          </p>
+          <p>
+            이 페이지는 라이브러리 없이 순수 HTML, CSS, JavaScript로 만들었습니다.
+            버튼을 누르면 <strong>상태</strong>가 바뀌고, 바뀐 상태에 맞춰 <strong>화면</strong>이 다시 그려지는 흐름을 직접 구현했습니다.
+          </p>
+          <ul class="about__facts">
+            <li><span class="about__label">관심 분야</span> 웹 프론트엔드, AI 활용</li>
+            <li><span class="about__label">공부 방법</span> 직접 실행하고 로그로 남기기</li>
+            <li><span class="about__label">요즘 목표</span> React로 넘어갈 기초 다지기</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title" id="skills-title">Skills</h2>
+        <div class="skills__grid">
+          <article class="skill-card">
+            <h3 class="skill-card__title">Web</h3>
+            <ul class="skill-card__list">
+              <li>HTML5 (시맨틱 태그)</li>
+              <li>CSS3 (Flexbox, Grid, 변수)</li>
+              <li>JavaScript (ES6+, DOM, fetch)</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3 class="skill-card__title">Language</h3>
+            <ul class="skill-card__list">
+              <li>Python (클래스, JSON, 예외 처리)</li>
+              <li>Bash (자동화 스크립트)</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3 class="skill-card__title">Tools</h3>
+            <ul class="skill-card__list">
+              <li>Git, GitHub, GitHub Pages</li>
+              <li>Docker</li>
+              <li>VS Code, WSL2 Ubuntu</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title" id="projects-title">Projects</h2>
+        <p class="section__desc">GitHub API로 제 저장소 목록을 실시간으로 불러옵니다.</p>
+        <div class="filter" id="project-filter" role="group" aria-label="언어별 필터"></div>
+        <div class="projects__status" id="projects-status" aria-live="polite"></div>
+        <div class="projects__grid" id="projects-grid"></div>
+        <div class="projects__more" id="projects-more"></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <h2 class="section__title" id="contact-title">Contact</h2>
+        <p class="section__desc">궁금한 점이 있으면 편하게 남겨 주세요.</p>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="form__field">
+            <label class="form__label" for="name">이름</label>
+            <input class="form__input" id="name" name="name" type="text" autocomplete="name" placeholder="홍길동" aria-describedby="name-error">
+            <p class="form__error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="email">이메일</label>
+            <input class="form__input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-error">
+            <p class="form__error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="message">메시지</label>
+            <textarea class="form__input form__textarea" id="message" name="message" rows="5" placeholder="10자 이상 적어 주세요" aria-describedby="message-error"></textarea>
+            <p class="form__error" id="message-error" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--primary form__submit" type="submit">Send</button>
+          <p class="form__result" id="form-result" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; 2026 ilililililil4319</p>
+      <ul class="footer__links">
+        <li><a href="https://github.com/ilililililil4319" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/ilililililil4319/AI-SW1-1" target="_blank" rel="noopener noreferrer">이 사이트 코드</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="맨 위로 이동">↑</button>
+</body>
+</html>
