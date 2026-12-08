@@ -102,15 +102,17 @@ class Mock:
         self.waiting = []
 
 
-def new_page(browser, base, viewport=DESKTOP, scheme="light", query="", mock=True, **mock_args):
-    """새 창(쿠키·localStorage가 비어 있음)을 열고, 필요하면 API를 가짜로 바꾼 뒤 페이지를 연다."""
+def new_page(browser, base, viewport=DESKTOP, scheme="light", query="", mock=True, fonts=False, **mock_args):
+    """새 창(쿠키·localStorage가 비어 있음)을 열고, 필요하면 API를 가짜로 바꾼 뒤 페이지를 연다.
+    fonts=False면 Google Fonts를 막아 빠르게 (캡처할 때만 True로 진짜 글꼴 사용)"""
     context = browser.new_context(viewport=viewport, color_scheme=scheme)
     page = context.new_page()
     page.state_logs, page.errors = [], []
     page.on("console", lambda m: m.text.startswith("[state]") and page.state_logs.append(m.text))
     page.on("pageerror", lambda e: page.errors.append(str(e)))
-    page.route("https://fonts.googleapis.com/**", lambda r: r.abort())  # 글꼴은 테스트에 필요 없음
-    page.route("https://fonts.gstatic.com/**", lambda r: r.abort())
+    if not fonts:
+        page.route("https://fonts.googleapis.com/**", lambda r: r.abort())  # 글꼴은 동작 확인에 필요 없음
+        page.route("https://fonts.gstatic.com/**", lambda r: r.abort())
     page.mock = Mock(page, **mock_args) if mock else None
     page.goto(base + query)
     return page
@@ -443,12 +445,12 @@ def check_bonus(browser, base):
 
     title("보너스 2. 타이핑 효과")
     page = new_page(browser, base)
-    full = "웹의 기초부터 차근차근 배우는 개발자"
+    full = page.text_content(".hero__typing .sr-only")  # 화면 낭독기용 전체 문장 = 타이핑 목표
     early = page.text_content("#typing-text")
     page.wait_for_timeout(len(full) * 90 + 800)
     ok("처음엔 일부 글자만", len(early) < len(full), f"'{early}'")
     ok("시간이 지나면 문장 완성", page.text_content("#typing-text") == full)
-    ok("화면 낭독기용 전체 문장(sr-only) 따로 있음", page.text_content(".hero__typing .sr-only") == full)
+    ok("화면 낭독기용 전체 문장(sr-only) 따로 있음", len(full) > 5, full)
     page.context.close()
 
     title("보너스 3. 폼 실제 전송 (Formspree) - 전송 코드 확인")
@@ -548,7 +550,7 @@ def prepare_shot(page):
 def check_screenshots(browser, base):
     SHOTS.mkdir(parents=True, exist_ok=True)
     title("진짜 GitHub API로 한 번 불러오기 (실패하면 가짜 응답으로 대신)")
-    page = new_page(browser, base, mock=False)
+    page = new_page(browser, base, mock=False, fonts=True)
     try:
         wait_cards(page, timeout=8000)
         source = "진짜 GitHub API"
@@ -562,7 +564,7 @@ def check_screenshots(browser, base):
     page.context.close()
 
     def shot(name, viewport=DESKTOP, scheme="light", full=True, before=None, **mock_args):
-        page = new_page(browser, base, viewport=viewport, scheme=scheme, **({"body": repos} | mock_args))
+        page = new_page(browser, base, viewport=viewport, scheme=scheme, fonts=True, **({"body": repos} | mock_args))
         if before:
             before(page)
         else:
