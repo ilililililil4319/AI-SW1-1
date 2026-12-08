@@ -113,7 +113,7 @@ AI-SW1-1/
 │   ├── form.js             # 문의 폼 검사, 에러 문구, 전송
 │   └── typing.js           # Hero 타이핑 효과
 ├── images/
-│   ├── profile.svg         # 프로필 일러스트 (직접 그린 SVG)
+│   ├── profile.jpg         # 프로필 일러스트 (AI로 만든 그림, 480px)
 │   └── favicon.svg         # 브라우저 탭 아이콘
 ├── tests/
 │   ├── static_check.py     # 파일 내용 검사 (태그, CSS, var 금지 …)
@@ -264,7 +264,8 @@ AI-SW1-1/
 
 | 자료 | 출처, 이유 |
 | --- | --- |
-| 프로필 일러스트,<br>파비콘 | 직접 그린 SVG (`images/`).<br>사진 대신 써서 개인정보 노출 없음 |
+| 프로필 일러스트 | GPT로 만든 그림을 480px로 잘라 씀<br>(`images/profile.jpg`, 실제 사진 아님) |
+| 파비콘 | 직접 그린 SVG (`images/favicon.svg`) |
 | 글꼴 | Google Fonts Noto Sans KR<br>(SIL Open Font License) |
 | 저장소 데이터 | GitHub REST API<br>`/users/ilililililil4319/repos` |
 | playwright 1.65.3 | 테스트 전용. `latest` 대신 고정해<br>다시 설치해도 같은 결과 |
@@ -691,7 +692,7 @@ GitHub API는 한 번에 최대 100개라 실제로는 생기지 않지만, 저�
 - **토큰 없음**: GitHub API는 공개 정보만 인증 없이 읽는다. 토큰을 코드에 넣으면 누구나 볼 수 있으므로 넣지 않는다.
 - **로그 마스킹**: `scripts/lib.sh`가 사용자 이름, 컴퓨터 이름, 홈 경로를 지운다.
 - **`.gitignore`**: `.venv/`, `.env`, `*.pem`, `*.key` 제외.
-- **개인정보**: 프로필은 사진 대신 일러스트, 이메일 주소는 페이지에 쓰지 않음.
+- **개인정보**: 실명 대신 닉네임(Haha), 프로필은 실제 사진 대신 AI 일러스트, 이메일 주소는 페이지에 쓰지 않음.
 
 ## 21. 출처 및 라이선스 유의사항
 
@@ -702,7 +703,7 @@ GitHub API는 한 번에 최대 100개라 실제로는 생기지 않지만, 저�
 | MDN Web Docs | developer.mozilla.org (HTML, CSS, JS 문법) |
 | Noto Sans KR | fonts.google.com (SIL OFL 1.1) |
 | playwright | playwright.dev (Apache 2.0, 테스트 전용) |
-| 이미지 | 직접 만든 SVG (외부 이미지 없음) |
+| 이미지 | 프로필: GPT 생성 그림, 파비콘: 직접 만든 SVG |
 
 ## 22. 기타
 

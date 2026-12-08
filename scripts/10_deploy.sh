@@ -8,7 +8,7 @@ start_log 10_deploy "10. 배포 (GitHub Pages)"
 section "배포 주소 응답"
 run curl -s -o /dev/null -w "HTTP %{http_code}  %{url_effective}\n" "$PAGES_URL"
 run bash -c "curl -s '$PAGES_URL' | grep -o '<title>.*</title>'"
-for path in css/style.css js/projects.js images/profile.svg; do
+for path in css/style.css js/projects.js images/profile.jpg; do
   run curl -s -o /dev/null -w "HTTP %{http_code}  /$path\n" "$PAGES_URL$path"
 done
 

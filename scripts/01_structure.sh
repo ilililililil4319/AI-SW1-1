@@ -17,7 +17,7 @@ note "VS Code Live Server 화면은 직접 캡처(📸 live-server.png). 여기�
 python3 -m http.server 5599 --bind 127.0.0.1 >/dev/null 2>&1 &
 SERVER_PID=$!
 sleep 1
-for path in "" css/style.css js/store.js images/profile.svg; do
+for path in "" css/style.css js/store.js images/profile.jpg; do
   run curl -s -o /dev/null -w "%{http_code} %{content_type}  /$path\n" "http://127.0.0.1:5599/$path"
 done
 check "index.html 200" "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5599/ | grep -q 200"
