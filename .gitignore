@@ -1,0 +1,16 @@
+# 테스트용 파이썬 가상환경과 캐시 (scripts/setup_test.sh가 만든다)
+.venv/
+__pycache__/
+*.pyc
+
+# 테스트 중 임시 파일
+.demo/
+
+# 비밀 값, 키 파일
+.env
+*.pem
+*.key
+
+# 운영체제, 편집기
+.DS_Store
+Thumbs.db
