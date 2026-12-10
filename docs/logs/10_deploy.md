@@ -35,7 +35,7 @@ HTTP 200  /images/profile.jpg
 ## 배포 주소에서 브라우저로 기능 확인 (진짜 GitHub API)
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py deploy --url https://ilililililil4319.github.io/AI-SW1-1/
+$ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py deploy --url https://ilililililil4319.github.io/AI-SW1-1/
 브라우저: Chromium 159.0.8154.6, 주소: https://ilililililil4319.github.io/AI-SW1-1/
 
 [배포 주소에서 확인: https://ilililililil4319.github.io/AI-SW1-1/]

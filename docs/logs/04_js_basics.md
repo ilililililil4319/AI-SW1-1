@@ -81,7 +81,7 @@ $ python3 tests/static_check.py js
 ## 계산 함수 단위 테스트 (utils.js)
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py unit
+$ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py unit
 브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:50935/
 
 [utils.js 순수 함수]

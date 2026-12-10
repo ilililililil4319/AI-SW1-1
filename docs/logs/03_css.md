@@ -74,7 +74,7 @@ $ python3 tests/static_check.py css
 ## 실제 브라우저에서 화면 폭별 확인
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py responsive
+$ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py responsive
 브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:38077/
 
 [화면 폭별 레이아웃 (가짜 API 4개 저장소)]

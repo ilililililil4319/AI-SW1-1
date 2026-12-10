@@ -4,7 +4,7 @@
 - 스크립트: `scripts/11_bonus.sh`
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py bonus
+$ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py bonus
 브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:48357/
 
 [보너스 1. 언어별 필터 (array.filter)]

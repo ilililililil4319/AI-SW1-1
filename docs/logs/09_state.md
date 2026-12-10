@@ -36,7 +36,7 @@ js/theme.js:40:  store.subscribe((state, prev) => {
 ## 사용자 행동 → [state] 로그 → 화면 (?debug=1)
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py state
+$ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py state
 브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:48547/
 
 [?debug=1 로 연 뒤 사용자 행동 → Console에 찍힌 상태 변화]

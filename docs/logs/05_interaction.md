@@ -17,7 +17,7 @@ $ grep -n -E THRESHOLD js/config.js
 ## 브라우저에서 클릭, 스크롤하며 확인
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py interaction
+$ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py interaction
 브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:36821/
 
 [a. 햄버거 메뉴 (모바일 390px)]

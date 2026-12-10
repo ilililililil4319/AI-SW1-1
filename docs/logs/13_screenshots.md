@@ -4,7 +4,7 @@
 - 스크립트: `scripts/13_screenshots.sh`
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py screenshots
+$ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py screenshots
 브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:56943/
 
 [진짜 GitHub API로 한 번 불러오기 (실패하면 가짜 응답으로 대신)]

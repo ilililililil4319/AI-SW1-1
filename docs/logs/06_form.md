@@ -24,7 +24,7 @@ $ grep -n -A9 '^const validateContact' js/utils.js
 ## 브라우저에서 입력, 제출하며 확인
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py form
+$ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py form
 브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:41361/
 
 [빈 칸으로 제출]

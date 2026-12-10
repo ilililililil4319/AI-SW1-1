@@ -35,7 +35,7 @@ curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli
 ```
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python -m playwright --version
+$ ~/codyssey/AI-SW1-1/.venv/bin/python -m playwright --version
 Version 1.65.3
 ```
 

@@ -71,7 +71,7 @@ js/projects.js:88:    } catch (error) {
 ## 브라우저에서 상태별 확인 (가짜 응답으로 로딩/성공/403/404/500/끊김/빈 상태 만들기)
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py api
+$ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py api
 브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:36277/
 
 [로딩 상태 (응답을 일부러 붙잡아 둠)]

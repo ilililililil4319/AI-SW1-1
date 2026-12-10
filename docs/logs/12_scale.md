@@ -6,7 +6,7 @@
 GitHub API는 한 번에 최대 100개라 실제로는 일어나지 않지만, 카드가 많아지면 어디가 느려지는지 측정한다.
 
 ```text
-$ /home/nt/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py scale
+$ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py scale
 브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:47955/
 
 [더 보기 (한 번에 9개씩)]
