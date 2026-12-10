@@ -33,7 +33,7 @@ print(f'저장소 {len(data)}개 (포크 제외 {sum(not r["fork"] for r in data
 for r in data[:10]:
     print(f'- {r["name"]:<20} {str(r["language"]):<10} ★{r["stargazers_count"]}')
 '
-목록이 아닌 응답: {'message': "API rate limit exceeded for 210.94.152.210. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)", 'documentation_url': 'https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting'}  → 한도 초과(403)면 1시간 뒤 다시 실행
+목록이 아닌 응답: {'message': "API rate limit exceeded for x.x.x.x. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)", 'documentation_url': 'https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting'}  → 한도 초과(403)면 1시간 뒤 다시 실행
 ```
 
 (종료 코드 1 — 일부러 확인하는 실습이라 계속 진행)

@@ -27,7 +27,8 @@ mask() {
   sed -e "s#$HOME#~#g" \
       -e "s#${user}@${host}#user@host#g" \
       -e "s#/home/${user}#/home/user#g" \
-      -e "s#\b${host}\b#host#g"
+      -e "s#\b${host}\b#host#g" \
+      -e "s#for [0-9]\{1,3\}\(\.[0-9]\{1,3\}\)\{3\}#for x.x.x.x#g"
 }
 
 start_log() {
