@@ -70,6 +70,11 @@ def check_structure():
     not_called = [n for n in JS if f"js/{n}" not in scripts]
     ok("js/ 안 파일을 모두 HTML에 연결", not not_called, "빠진 파일: " + ", ".join(not_called) if not_called else "")
     ok("Live Server 설정 (.vscode)", (ROOT / ".vscode/extensions.json").is_file())
+    ok("앱 시작점 js/app.js 있음", "app.js" in JS)
+    ok("app.js를 맨 마지막에 부름 (다른 파일이 모두 준비된 뒤)", scripts and scripts[-1] == "js/app.js", scripts[-1] if scripts else "")
+    defined = sorted(set(re.findall(r"^const (init\w+) = \(\) =>", JS_ALL, re.M)))
+    called = set(re.findall(r"(init\w+)\(\);", JS.get("app.js", "")))
+    ok("기능 파일의 init 함수를 app.js가 모두 호출", defined and set(defined) <= called, ", ".join(defined))
 
 
 # ---------------------------------------------------------------- 2. HTML

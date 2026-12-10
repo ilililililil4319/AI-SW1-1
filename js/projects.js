@@ -1,6 +1,7 @@
 // projects.js — Projects 섹션
 // 이벤트(페이지 열림, 다시 시도, 필터, 더 보기) → 상태(projects, filter, visibleCount) → 화면(카드, 안내 문구)
-{
+// 이 파일은 기능을 "정의"만 한다. 실제로 켜는 곳은 app.js (앱 시작점)
+const initProjects = () => {
   const statusBox = document.querySelector('#projects-status');
   const grid = document.querySelector('#projects-grid');
   const filterBox = document.querySelector('#project-filter');
@@ -107,4 +108,4 @@
   });
 
   loadProjects();
-}
+};

@@ -1,5 +1,6 @@
 // nav.js — 햄버거 메뉴 토글 + 부드러운 스크롤
-{
+// 이 파일은 기능을 "정의"만 한다. 실제로 켜는 곳은 app.js (앱 시작점)
+const initNav = () => {
   const hamburger = document.querySelector('#hamburger');
   const navMenu = document.querySelector('#nav-menu');
   const anchorLinks = document.querySelectorAll('a[href^="#"]');
@@ -40,4 +41,4 @@
       if (store.getState().menuOpen) store.setState({ menuOpen: false }, '메뉴 링크 클릭');
     });
   });
-}
+};
