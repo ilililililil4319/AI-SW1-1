@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <!-- 순서가 중요하다: 설정 → 공용 함수 → 상태 저장소 → 기능별 파일 (defer = HTML을 다 읽은 뒤 순서대로 실행) -->
+  <!-- 순서가 중요하다: 설정 → 공용 함수 → 상태 저장소 → 기능별 파일(정의만) → app.js(시작점, 맨 마지막) -->
   <script src="js/config.js" defer></script>
   <script src="js/utils.js" defer></script>
   <script src="js/store.js" defer></script>
@@ -22,6 +22,7 @@
   <script src="js/projects.js" defer></script>
   <script src="js/form.js" defer></script>
   <script src="js/typing.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -70,7 +71,7 @@
 
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about__inner reveal">
-        <img class="about__photo" src="images/profile.jpg" alt="파란 셔츠를 입고 활짝 웃는 Haha의 프로필 일러스트" width="240" height="240">
+        <img class="about__photo" src="images/profile.jpg" loading="lazy" decoding="async" alt="파란 셔츠를 입고 활짝 웃는 Haha의 프로필 일러스트" width="240" height="240">
         <div class="about__text">
           <h2 class="section__title" id="about-title">About Me</h2>
           <p>

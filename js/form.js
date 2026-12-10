@@ -1,6 +1,7 @@
 // form.js — 문의 폼 유효성 검사
 // 이벤트(submit, input) → 상태(form.status, form.errors) → 화면(입력칸 아래 에러 문구, 결과 문구)
-{
+// 이 파일은 기능을 "정의"만 한다. 실제로 켜는 곳은 app.js (앱 시작점)
+const initForm = () => {
   const form = document.querySelector('#contact-form');
   const submitButton = form.querySelector('[type="submit"]');
   const resultText = document.querySelector('#form-result');
@@ -83,4 +84,4 @@
       store.setState({ form: { status: 'idle', errors: {} } }, '새로 입력 시작');
     }
   });
-}
+};

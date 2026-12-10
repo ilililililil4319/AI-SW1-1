@@ -1,7 +1,8 @@
 // theme.js — 다크 모드
 // 이벤트(토글 클릭) → 상태(theme) 변경 → 화면(<html data-theme>) 변경 + localStorage 저장
-// { } 블록: 이 안의 const는 이 파일 안에서만 보인다 (다른 파일과 이름이 겹쳐도 괜찮다)
-{
+// initTheme 함수 안의 const는 이 함수 안에서만 보인다 (다른 파일과 이름이 겹쳐도 괜찮다)
+// 이 파일은 기능을 "정의"만 한다. 실제로 켜는 곳은 app.js (앱 시작점)
+const initTheme = () => {
   const THEME_KEY = 'theme';
   const toggleButton = document.querySelector('#theme-toggle');
   const toggleIcon = toggleButton.querySelector('.theme-toggle__icon');
@@ -56,4 +57,4 @@
   const initialTheme = getInitialTheme();
   renderTheme({ theme: initialTheme });
   store.setState({ theme: initialTheme }, '처음 테마 결정');
-}
+};
