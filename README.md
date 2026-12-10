@@ -55,7 +55,7 @@
 | Hero | 인사말(Haha), 한 줄 소개 타이핑 효과,<br>CTA 버튼 2개 |
 | About | 자기소개, 프로필 일러스트 |
 | Skills | 기술 스택 카드 3개 |
-| Projects | GitHub API로 저장소 카드,<br>로딩/에러/빈 상태, 언어 필터, 더 보기 |
+| Projects | GitHub API로 **올인원 과정** 저장소 카드,<br>로딩/에러/빈 상태, 언어 필터, 더 보기 |
 | Contact | 이름, 이메일, 메시지 유효성 검사 |
 | Footer | 저작권, GitHub 링크 |
 | 인터랙션 | 햄버거 메뉴, 부드러운 스크롤, 맨 위로 버튼,<br>네비 배경 변경, 다크 모드, 스크롤 애니메이션 |
@@ -453,7 +453,8 @@ x-ratelimit-remaining: 57
 
 ```text
 ✅ 스피너 + '로딩 중...'
-✅ 카드 렌더링 (포크 제외)  (응답 5개 → 카드 4개)
+✅ 카드 렌더링 (포크 제외)  (응답 6개 → 카드 4개)
+✅ 올인원 과정이 아닌 저장소(A1-3)는 숨김
 ✅ 설명 속 <script>는 글자로만 보임 (XSS 차단)
 ✅ 새로고침 → 캐시(10분) 사용, API 다시 안 부름
 ✅ 이유: 요청 한도 + 다시 시도할 시각
@@ -490,7 +491,7 @@ x-ratelimit-remaining: 57
 HTTP 200  https://ilililililil4319.github.io/AI-SW1-1/
 <title>Haha | 포트폴리오</title>
 HTTP 200  /css/style.css   HTTP 200  /js/projects.js   HTTP 200  /images/profile.jpg
-✅ GitHub API → 카드 표시 (진짜 데이터)  (9개: AI-SW1-2, AI-SW1-1, E1-3, E1-2, E1-1)
+✅ GitHub API → 카드 표시 (진짜 데이터)  (5개: AI-SW1-2, AI-SW1-1, E1-3, E1-2, E1-1)
 ✅ 다크 모드 → 새로고침 후 유지
 ✅ 모바일: 햄버거 → 메뉴 열림
 ```
@@ -506,8 +507,6 @@ HTTP 200  /css/style.css   HTTP 200  /js/projects.js   HTTP 200  /images/profile
 | 🔶 3. 폼<br>실제 전송 | `FORMSPREE_ID`를 넣으면<br>formspree.io로 POST<br>(지금은 데모 모드) | 가짜 ID로<br>보낸 내용 확인 |
 | ✅ 4. 시스템<br>다크 모드 | `prefers-color-scheme`<br>감지, 저장값이 우선 | 시스템 dark →<br>dark로 시작 |
 | ➕ 더 보기 | 카드를 9개씩<br>(대량 데이터 대비) | 20개 →<br>9, 18, 20 |
-
-📸 언어 필터(Python 선택, 다크 모드, 진짜 저장소): ![필터](docs/screenshots/projects-filter.png)
 
 ## 14. 로컬 실행 방법
 
@@ -537,6 +536,7 @@ code AI-SW1-1
 | ⭐ `NAV_SCROLL_THRESHOLD` | 60 | 60px 이상 내리면<br>네비 배경색 변경 |
 | ⭐ `REVEAL_THRESHOLD` | 0.2 | 섹션이 20% 보이면<br>나타나는 애니메이션 |
 | `GITHUB_USER` | ilililililil4319 | 불러올 GitHub 아이디 |
+| `SHOW_REPO_PATTERN` | `/^(E\d+-\|AI-SW)/` | 보여 줄 저장소 이름 규칙<br>(올인원 과정만) |
 | `CACHE_MINUTES` | 10 | API 응답 보관 시간 |
 | `PAGE_SIZE` | 9 | 한 번에 보여 줄 카드 수 |
 | `MESSAGE_MIN_LENGTH` | 10 | 메시지 최소 글자 수 |
@@ -641,6 +641,7 @@ code AI-SW1-1
 | 카드는 `innerHTML` + `map` | `createElement`로 하나씩: 코드가 3배 길다.<br>대신 데이터는 `escapeHtml`로 안전하게 |
 | 버튼 이벤트는 바깥 상자에<br>한 번 (이벤트 위임) | 카드·필터 버튼마다 연결: 다시 그릴 때마다<br>연결을 또 해야 해서 빠뜨리기 쉽다 |
 | API 결과 10분 캐시 | 매번 호출: 새로고침 몇 번이면<br>시간당 60회 제한에 걸린다 |
+| 올인원 과정 저장소만<br>이름 규칙으로 고름 | 이름 목록을 적어 두기: 새 과제를 만들 때마다<br>코드를 고쳐야 한다 (규칙이면 자동 포함) |
 | 폼 `novalidate` + 직접 검사 | 브라우저 기본 검사: 풍선 위치·문구를<br>바꿀 수 없고 요구사항(입력칸 근처)과 다름 |
 | 테스트는 가짜 API 응답 | 진짜 API만: 403, 빈 목록, 끊김을<br>원할 때 만들 수 없다 |
 
@@ -685,6 +686,7 @@ GitHub API는 한 번에 최대 100개라 실제로는 생기지 않지만, 저�
 | 기준값(300px, 60px, 0.2) | `js/config.js` 한 줄 |
 | 색, 글꼴, 간격 | `css/style.css` 1장 `:root`, 다크 모드 |
 | 다른 사람의 저장소 | `js/config.js`의 `GITHUB_USER` |
+| 보여 줄 저장소 바꾸기 | `js/config.js`의 `SHOW_REPO_PATTERN` |
 | 카드에 포크 수 추가 | `js/api.js` `pickRepo`, `js/projects.js` `toCard` |
 | 폼에 전화번호 칸 | `index.html` 입력칸, `js/utils.js` `validateContact`,<br>`js/form.js` `FIELDS` |
 | 섹션 추가 | `index.html` section + nav 링크 |
