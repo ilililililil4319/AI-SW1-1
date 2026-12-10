@@ -39,8 +39,11 @@ REPOS = [
      "language": "Shell", "stargazers_count": 0, "updated_at": "2026-11-09T03:00:00Z", "fork": False},
     {"name": "forked-repo", "description": "포크한 저장소 (화면에 나오면 안 됨)", "html_url": "https://github.com/x/forked",
      "language": "JavaScript", "stargazers_count": 99, "updated_at": "2026-10-01T03:00:00Z", "fork": True},
+    {"name": "A1-3", "description": "네이티브 과정 저장소 (화면에 나오면 안 됨)", "html_url": "https://github.com/x/A1-3",
+     "language": "Java", "stargazers_count": 5, "updated_at": "2026-08-01T03:00:00Z", "fork": False},
 ]
-OWN = [r for r in REPOS if not r["fork"]]
+SHOWN = ("E1-", "AI-SW")  # js/config.js SHOW_REPO_PATTERN과 같은 규칙
+OWN = [r for r in REPOS if not r["fork"] and r["name"].startswith(SHOWN)]
 
 results = []
 
@@ -70,7 +73,7 @@ def start_server():
 
 def fake_repos(n):
     langs = ["Python", "JavaScript", "HTML", "Shell", "CSS", None]
-    return [{"name": f"repo-{i}", "description": f"설명 {i}", "html_url": f"https://github.com/u/repo-{i}",
+    return [{"name": f"E9-{i}", "description": f"설명 {i}", "html_url": f"https://github.com/u/repo-{i}",
              "language": langs[i % len(langs)], "stargazers_count": i % 50,
              "updated_at": "2026-12-01T00:00:00Z", "fork": False} for i in range(n)]
 
@@ -154,9 +157,12 @@ def check_unit(browser, base):
         ("validateContact({name:'홍', email:'a@b.co', message:'짧아요'}).message", "메시지는 10자 이상 적어 주세요."),
         ("validateContact({name:'홍', email:'a@b.co', message:'열 글자가 넘는 메시지'})", {}),
         ("validateContact({name:'   ', email:'a@b.co', message:'열 글자가 넘는 메시지'}).name", "이름을 입력해 주세요."),
-        (f"getLanguages({json.dumps(REPOS)})", ["전체", "HTML", "JavaScript", "Python", "Shell"]),
+        (f"getLanguages({json.dumps(REPOS)})", ["전체", "HTML", "Java", "JavaScript", "Python", "Shell"]),
         (f"filterRepos({json.dumps(REPOS)}, 'Python').map(r => r.name)", ["E1-3", "E1-2"]),
-        (f"filterRepos({json.dumps(REPOS)}, '전체').length", 5),
+        (f"filterRepos({json.dumps(REPOS)}, '전체').length", 6),
+        ("['AI-SW1-1', 'AI-SW1-2', 'E1-3', 'A1-3', 'AI-B1-1', 'M1-2', 'mission2'].filter(n => CONFIG.SHOW_REPO_PATTERN.test(n))",
+         ["AI-SW1-1", "AI-SW1-2", "E1-3"]),
+        ("isShownRepo({name: 'E1-1', fork: true}, CONFIG.SHOW_REPO_PATTERN)", False),
         ("getLanguages([])", ["전체"]),
     ]
     title("utils.js 순수 함수")
@@ -352,6 +358,7 @@ def check_api(browser, base):
     names = page.eval_on_selector_all(".project-card__title a", "els => els.map(e => e.textContent)")
     ok("카드 이름 = 응답 순서 그대로", names == [r["name"] for r in OWN], ", ".join(names))
     ok("포크 저장소는 숨김", "forked-repo" not in names)
+    ok("올인원 과정이 아닌 저장소(A1-3)는 숨김", "A1-3" not in names)
     ok("설명 없는 저장소 → '설명이 아직 없습니다.'", "설명이 아직 없습니다." in page.text_content("#projects-grid"))
     ok("설명 속 <script>는 글자로만 보임 (XSS 차단)",
        "<script>alert(1)</script>" in page.text_content("#projects-grid") and page.locator("#projects-grid script").count() == 0)

@@ -80,7 +80,7 @@
     store.setState({ projects: { status: 'loading', items: [], error: '' } }, useCache ? 'API 호출 시작' : '다시 시도 클릭');
     try {
       const repos = await fetchRepos({ useCache });
-      const items = repos.filter(({ fork }) => !fork); // 내가 만든 저장소만 (포크 제외)
+      const items = repos.filter((repo) => isShownRepo(repo, CONFIG.SHOW_REPO_PATTERN)); // 포크 제외 + 올인원 과정만
       store.setState(
         { projects: { status: 'success', items, error: '' }, filter: ALL, visibleCount: CONFIG.PAGE_SIZE },
         `API 성공 ${items.length}개`,
