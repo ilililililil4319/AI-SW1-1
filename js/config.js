@@ -2,6 +2,8 @@
 // 다른 파일은 이 값을 읽기만 한다. (README 15장 "환경 변수 및 설정"과 같은 표)
 const CONFIG = Object.freeze({
   GITHUB_USER: 'ilililililil4319', // Projects에 불러올 GitHub 아이디
+  // 보여 줄 저장소 이름 규칙: 올인원 과정(E1-1 같은 E숫자-, AI-SW로 시작)만. 네이티브 과정 저장소는 숨긴다
+  SHOW_REPO_PATTERN: /^(E\d+-|AI-SW)/,
   CACHE_MINUTES: 10, // GitHub API 응답을 브라우저에 보관하는 시간 (시간당 60회 제한 대비)
   PAGE_SIZE: 9, // Projects 카드를 한 번에 보여 줄 개수 ("더 보기"로 늘어남)
   NAV_SCROLL_THRESHOLD: 60, // 이만큼(px) 내리면 네비게이션 배경색 변경

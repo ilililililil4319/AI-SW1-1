@@ -25,6 +25,9 @@ const validateContact = ({ name = '', email = '', message = '' }, minLength = 10
   return errors;
 };
 
+// 화면에 보여 줄 저장소인지: 포크가 아니고, 이름이 규칙(pattern)에 맞으면 true
+const isShownRepo = ({ name, fork }, pattern) => !fork && pattern.test(name);
+
 // GitHub 저장소 목록 → 필터 버튼에 쓸 언어 목록 (중복 제거, 가나다순, 맨 앞은 '전체')
 const ALL = '전체';
 const getLanguages = (repos) => [
