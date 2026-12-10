@@ -9,7 +9,7 @@
 - 📸 스크린샷: [docs/screenshots/](docs/screenshots/)
 - 🛠 환경 세팅: [docs/SETUP.md](docs/SETUP.md)
 
-![데스크톱 화면](docs/screenshots/auto/desktop.png)
+[![데스크톱 화면](docs/screenshots/auto/desktop-top.png)](docs/screenshots/auto/desktop.png)
 
 ## 목차
 
@@ -397,11 +397,13 @@ flowchart LR
 
 | 태블릿 768px | 모바일 390px | 모바일 다크 |
 | --- | --- | --- |
-| ![태블릿](docs/screenshots/auto/tablet.png) | ![모바일](docs/screenshots/auto/mobile.png) | ![모바일 다크](docs/screenshots/auto/mobile-dark.png) |
+| [![태블릿](docs/screenshots/auto/tablet-top.png)](docs/screenshots/auto/tablet.png) | [![모바일](docs/screenshots/auto/mobile-top.png)](docs/screenshots/auto/mobile.png) | [![모바일 다크](docs/screenshots/auto/mobile-dark-top.png)](docs/screenshots/auto/mobile-dark.png) |
+
+표 안 사진은 **첫 화면**만 잘랐다. 사진을 누르면 페이지 전체가 열린다.
 
 📸 휴대폰에서 배포 주소를 직접 연 화면 (햄버거 버튼, 사진 위·글 아래 1열 배치):
 
-<img src="docs/screenshots/phone-about.jpg" alt="휴대폰에서 연 About 화면" width="320">
+<img src="docs/screenshots/phone-about.jpg" alt="휴대폰에서 연 About 화면" width="260">
 
 ### 12-4. JavaScript 기초
 
@@ -429,7 +431,7 @@ flowchart LR
 
 | 모바일 메뉴 열림 | 데스크톱 다크 모드 |
 | --- | --- |
-| ![모바일 메뉴](docs/screenshots/auto/mobile-menu.png) | ![다크 모드](docs/screenshots/auto/desktop-dark.png) |
+| ![모바일 메뉴](docs/screenshots/auto/mobile-menu.png) | [![다크 모드](docs/screenshots/auto/desktop-dark-top.png)](docs/screenshots/auto/desktop-dark.png) |
 
 ### 12-6. 폼 UX
 
@@ -443,9 +445,7 @@ flowchart LR
 ✅ 보내는 중... + 버튼 잠금 (두 번 클릭 방지)
 ```
 
-![폼 에러](docs/screenshots/auto/form-errors.png)
-
-📸 직접 빈 칸으로 Send를 누른 화면 (세 칸 모두 바로 아래에 에러 문구): ![폼 에러 직접](docs/screenshots/form-errors-manual.png)
+📸 직접 빈 칸으로 Send를 누른 화면 (세 칸 모두 바로 아래에 에러 문구): ![폼 에러](docs/screenshots/form-errors-manual.png)
 
 ### 12-7. ES6+ 문법
 
