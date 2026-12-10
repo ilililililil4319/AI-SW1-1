@@ -580,6 +580,10 @@ def check_screenshots(browser, base):
         path = SHOTS / f"{name}.png"
         page.screenshot(path=str(path), full_page=full)
         ok(f"{path.relative_to(ROOT)}", path.stat().st_size > 10_000, f"{path.stat().st_size // 1024} KB")
+        if full:  # README 비교표용: 첫 화면(창 크기)만 따로 저장 → 표가 너무 길어지지 않게
+            top = SHOTS / f"{name}-top.png"
+            page.screenshot(path=str(top), full_page=False)
+            ok(f"{top.relative_to(ROOT)} (첫 화면만)", top.stat().st_size > 5_000, f"{top.stat().st_size // 1024} KB")
         page.context.close()
 
     title("자동 캡처 → docs/screenshots/auto/")
