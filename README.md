@@ -87,6 +87,7 @@
 | 최종 결과물 (미션 2장) | 저장소 위치 |
 | --- | --- |
 | 1. 반응형 웹사이트,<br>섹션 6개 | [index.html](index.html), [css/style.css](css/style.css) |
+| 0. 앱 시작점 (엔트리) | [js/app.js](js/app.js) |
 | 2. 인터랙티브 UI,<br>폼 유효성 검사 | [js/nav.js](js/nav.js), [js/scroll.js](js/scroll.js),<br>[js/reveal.js](js/reveal.js), [js/theme.js](js/theme.js),<br>[js/form.js](js/form.js) |
 | 3. GitHub API 연동,<br>로딩/에러/빈 상태 | [js/api.js](js/api.js), [js/projects.js](js/projects.js) |
 | 4. 다크 모드 유지<br>(localStorage) | [js/theme.js](js/theme.js) |
@@ -100,7 +101,7 @@ AI-SW1-1/
 ├── index.html              # 메인 페이지 (시맨틱 태그, 섹션 6개, JS는 defer로 연결)
 ├── css/
 │   └── style.css           # 변수 → 기본 → 부품 → 섹션 → 반응형(768px, 1024px)
-├── js/                     # 기능별로 나눈 파일 (HTML이 이 순서로 부른다)
+├── js/                     # 기능별로 나눈 파일 12개 (HTML이 이 순서로 부른다)
 │   ├── config.js           # 바꿀 수 있는 기준값 (60px, 300px, 0.2 …)
 │   ├── utils.js            # 계산만 하는 함수 (검증, 필터, HTML 이스케이프)
 │   ├── store.js            # 상태 저장소: setState → 구독한 render 호출
@@ -111,7 +112,8 @@ AI-SW1-1/
 │   ├── api.js              # GitHub API 호출 (fetch, 캐시, 에러 이유)
 │   ├── projects.js         # 카드 렌더링, 상태별 UI, 필터, 더 보기
 │   ├── form.js             # 문의 폼 검사, 에러 문구, 전송
-│   └── typing.js           # Hero 타이핑 효과
+│   ├── typing.js           # Hero 타이핑 효과
+│   └── app.js              # 앱 시작점: 위 기능들을 정해진 순서로 켠다 (맨 마지막에 로드)
 ├── images/
 │   ├── profile.jpg         # 프로필 일러스트 (AI로 만든 그림, 480px)
 │   └── favicon.svg         # 브라우저 탭 아이콘
@@ -345,7 +347,7 @@ flowchart LR
 | --- | --- |
 | 상태를 `store` 하나에 모음 | 무엇이 화면을 바꾸는지 한곳에서 보인다.<br>`?debug=1`로 모든 변화를 로그로 볼 수 있다 |
 | render는 "바뀐 상태만" 다시 그림 | `if (state.theme !== prev.theme)`처럼 비교해<br>필요 없는 DOM 작업을 줄인다 |
-| 기능별 파일 11개 + `{ }` 블록 | 파일 하나 = 기능 하나 (지난 평가 피드백).<br>블록 안 `const`는 다른 파일과 이름이 겹쳐도 됨 |
+| 기능 파일 7개<br>+ 시작점 `app.js` | 기능 파일은 `initTheme` 같은 함수를<br>**정의만** 하고, `app.js`가 정해진 순서로<br>**켠다** (시작 순서가 한 파일에 보임).<br>함수 안 `const`는 다른 파일과<br>이름이 겹쳐도 됨 |
 | `type="module"` 대신 일반 `defer` | 파일을 더블클릭(file://)으로 열어도 동작.<br>module은 서버 없이 열면 CORS 오류 |
 | 계산 함수는 `utils.js`에 분리 | 화면 없이 입력 → 결과만 테스트 가능 |
 
@@ -360,11 +362,13 @@ flowchart LR
 
 ### 12-1. 프로젝트 기본 구성
 
-🤖 [01_structure.md](docs/logs/01_structure.md) — `index.html`, `css/`, `js/`(11개), `images/` 역할 분리, 로컬 서버에서 모든 파일 200 응답.
+🤖 [01_structure.md](docs/logs/01_structure.md) — `index.html`, `css/`, `js/`(12개, 시작점 `app.js`), `images/` 역할 분리, 로컬 서버에서 모든 파일 200 응답.
 
 ```text
 ✅ 외부 스타일시트 연결 <link href="css/style.css">
-✅ HTML이 부르는 JS 파일이 모두 존재  (11개)
+✅ HTML이 부르는 JS 파일이 모두 존재  (12개)
+✅ app.js를 맨 마지막에 부름 (다른 파일이 모두 준비된 뒤)
+✅ 기능 파일의 init 함수를 app.js가 모두 호출  (initForm, initNav, initProjects, …)
 ✅ js/ 안 파일을 모두 HTML에 연결
 ```
 
@@ -400,8 +404,8 @@ flowchart LR
 🤖 [04_js_basics.md](docs/logs/04_js_basics.md) — `var`·`onclick` 0개, 모든 script `defer`, 계산 함수 단위 테스트 14개.
 
 ```text
-✅ 모든 <script>에 defer  (11개)
-✅ var 사용 0번  (const 104번, let 3번)
+✅ 모든 <script>에 defer  (12개)
+✅ var 사용 0번  (const 113번, let 3번)
 ✅ isValidEmail('you@example') → false
 ✅ escapeHtml('<b>"안녕"</b>') → "&lt;b&gt;&quot;안녕&quot;&lt;/b&gt;"
 ```
@@ -605,6 +609,7 @@ code AI-SW1-1
 | 요구사항 | 구현 위치 | 결과 |
 | --- | --- | --- |
 | 1. 폴더 역할 분리, 외부 파일 연결 | `index.html`, `css/`, `js/`, `images/` | ✅ [01](docs/logs/01_structure.md) |
+| 1. JS 시작점(엔트리) 파일 | `js/app.js` | ✅ [01](docs/logs/01_structure.md) |
 | 1. Live Server 개발 환경 | `.vscode/` | ✅ 📸 |
 | 2. 시맨틱 태그 6종 | `index.html` | ✅ [02](docs/logs/02_html.md) |
 | 2. 섹션 6개 | Hero, About, Skills,<br>Projects, Contact, Footer | ✅ [02](docs/logs/02_html.md) |
@@ -633,7 +638,7 @@ code AI-SW1-1
 
 ## 19. 결론 및 한계점
 
-**결론**: 버튼 하나를 누를 때 일어나는 일을 "이벤트 → 상태 → 화면" 세 단계로 나누니, 기능이 11개 파일로 늘어도 흐름은 하나로 유지됐다. React에서 `useState`가 하는 일을 `store.setState` + `subscribe`로 직접 만들어 본 것이 이번 과제의 가장 큰 배움이다.
+**결론**: 버튼 하나를 누를 때 일어나는 일을 "이벤트 → 상태 → 화면" 세 단계로 나누니, 기능이 12개 파일로 늘어도 흐름은 하나로 유지됐다. React에서 `useState`가 하는 일을 `store.setState` + `subscribe`로 직접 만들어 본 것이 이번 과제의 가장 큰 배움이다.
 
 ### 19-1. 설계 결정과 다른 선택지
 
@@ -705,6 +710,30 @@ GitHub API는 한 번에 최대 100개라 실제로는 생기지 않지만, 저�
 | 로딩/성공/에러 상태 | React Query, SWR의 `isLoading`, `error` |
 | 이벤트 위임 | React가 내부에서 쓰는 방식 |
 | 가짜 API로 테스트 | MSW(Mock Service Worker), Playwright 테스트 |
+
+### 19-6. 사전평가에서 받은 보완 제안과 답
+
+| 제안 | 이 프로젝트의 답 |
+| --- | --- |
+| JS 시작점 `app.js` 필요<br>(유일한 FAIL) | `js/app.js` 추가. 기능 파일은 init 함수만 정의하고<br>`app.js`가 순서대로 켠다. 검사 3개 추가(01 로그) |
+| 브레이크포인트별<br>예상 레이아웃 | 아래 표 (03 로그에서 폭마다 확인) |
+| 처음 열 때 테마가<br>번쩍이는 문제 | 저장된 테마를 `app.js`에서 **가장 먼저** 적용.<br>더 줄이려면 head에 짧은 스크립트가 필요하지만<br>미션의 "JS는 외부 파일 + defer" 규칙을 지켰다 |
+| 움직임 줄이기 설정 | `prefers-reduced-motion`이면 스크롤 애니메이션,<br>타이핑, 부드러운 스크롤을 끄고 바로 보여 준다 |
+| 다시 시도 정책 | **자동 재시도는 하지 않는다.** 시간당 60회 한도를<br>자동 재시도가 금방 써 버리기 때문. 사람이 버튼을<br>누를 때만 1번, 403이면 풀리는 시각을 안내 |
+| 서버 쪽 검증 오류 | Formspree가 4xx로 거절하면 "전송에 실패했습니다"<br>(fail 상태). 입력칸별 서버 오류는 응답의<br>`errors[].field`를 같은 `errors` 상태에 넣으면 된다 |
+| 화면 낭독기 흐름 | Tab 첫 번째 = "본문으로 건너뛰기" 링크 → 메뉴를<br>건너뛰고 main으로. 메뉴 버튼은 `aria-expanded`,<br>Projects는 `aria-live`로 로딩·에러를 읽어 준다 |
+| CSS 변수 분류 | `--color-*` 색, `--font-*`·`--fs-*` 글꼴,<br>`--space-*` 간격, 그 밖(`--radius` 등).<br>다크 모드는 `--color-*`와 그림자만 덮어쓴다 |
+| 이벤트 리스너 관리 | 모든 리스너는 init에서 **한 번만** 등록하고<br>해제하지 않는다(페이지가 하나라서). 다시 그려지는<br>버튼은 이벤트 위임이라 중복 등록이 생기지 않는다 |
+| 상태 비교와 중첩 상태 | `setState`는 얕은 병합. 중첩 객체(`projects`, `form`)는<br>**통째로 새 객체로 바꾼다**(불변성). 그래서 render는<br>`state.projects !== prev.projects` 한 번 비교로 충분 |
+| 카드 템플릿 분리 | 카드 HTML은 `toCard` 함수 하나가 만든다<br>(저장소 1개 → 문자열). 입력이 같으면 결과가 같다 |
+| Flex와 Grid의 실무 차이 | 메뉴처럼 개수가 적은 한 줄은 Flex가 단순하고,<br>카드처럼 줄이 늘어나는 목록은 Grid가 열 맞춤을<br>자동으로 해 준다. 둘 다 성능 차이는 거의 없다 |
+| 모바일 성능 | 프로필 이미지는 480px, 32KB로 줄이고<br>`width`/`height`(자리 미리 잡기),<br>`loading="lazy"`(보일 때 받기)를 붙였다 |
+
+| 화면 폭 | 메뉴 | Skills | Projects |
+| --- | --- | --- | --- |
+| 375~767px | 햄버거 | 1열 | 1~2열 (auto-fit) |
+| 768~1023px | 가로 | 2열 | 2~3열 |
+| 1024px 이상 | 가로 | 3열 | 3열 |
 
 **한계**: 내용(소개 문구)은 아직 짧고, 폼은 Formspree ID가 없으면 데모 모드다. 저장한 테마가 dark이고 시스템이 light면 처음 한순간 밝게 보였다가 바뀔 수 있다(JS가 `defer`라 HTML 뒤에 실행).
 
