@@ -1,6 +1,6 @@
 # 4. JavaScript 기초 (DOM, 이벤트)
 
-- 실행 시각: 2026-12-10 16:15:54 KST
+- 실행 시각: 2026-12-10 16:56:02 KST
 - 스크립트: `scripts/04_js_basics.sh`
 
 
@@ -56,7 +56,7 @@ js/theme.js:52:  systemDark.addEventListener('change', ({ matches }) => {
 ```text
 $ python3 tests/static_check.py js
 ✅ 모든 <script>에 defer  (11개)
-✅ var 사용 0번  (const 104번, let 3번)
+✅ var 사용 0번  (const 105번, let 3번)
 ✅ onclick 사용 0번 (HTML, JS)
 ✅ addEventListener 사용  (12번)
 ✅ querySelector 사용  (18번)
@@ -82,7 +82,7 @@ $ python3 tests/static_check.py js
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py unit
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:50935/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:48807/
 
 [utils.js 순수 함수]
 ✅ escapeHtml('<b>"안녕"</b>') → "&lt;b&gt;&quot;안녕&quot;&lt;/b&gt;"
@@ -95,16 +95,18 @@ $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py unit
 ✅ validateContact({name:'홍', email:'a@b.co', message:'짧아요'}).message → "메시지는 10자 이상 적어 주세요."
 ✅ validateContact({name:'홍', email:'a@b.co', message:'열 글자가 넘는 메시지'}) → {}
 ✅ validateContact({name:'   ', email:'a@b.co', message:'열 글자가 넘는 메시지'... → "이름을 입력해 주세요."
-✅ getLanguages([{"name": "AI-SW1-1", "description": "\uc21c\uc218 HTM... → ["전체", "HTML", "JavaScript", "Python", "Shell"]
+✅ getLanguages([{"name": "AI-SW1-1", "description": "\uc21c\uc218 HTM... → ["전체", "HTML", "Java", "JavaScript", "Python", "Shell"]
 ✅ filterRepos([{"name": "AI-SW1-1", "description": "\uc21c\uc218 HTML... → ["E1-3", "E1-2"]
-✅ filterRepos([{"name": "AI-SW1-1", "description": "\uc21c\uc218 HTML... → 5
+✅ filterRepos([{"name": "AI-SW1-1", "description": "\uc21c\uc218 HTML... → 6
+✅ ['AI-SW1-1', 'AI-SW1-2', 'E1-3', 'A1-3', 'AI-B1-1', 'M1-2', 'missio... → ["AI-SW1-1", "AI-SW1-2", "E1-3"]
+✅ isShownRepo({name: 'E1-1', fork: true}, CONFIG.SHOW_REPO_PATTERN) → false
 ✅ getLanguages([]) → ["전체"]
 ✅ 페이지 스크립트 오류 0개
 
-[결과] 15/15 통과
+[결과] 17/17 통과
 ```
 
 
 ## 결과
 
-- 확인 통과: 33개, 실패: 0개
+- 확인 통과: 35개, 실패: 0개

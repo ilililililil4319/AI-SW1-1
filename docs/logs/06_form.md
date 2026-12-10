@@ -1,6 +1,6 @@
 # 6. 폼 UX
 
-- 실행 시각: 2026-12-10 16:16:06 KST
+- 실행 시각: 2026-12-10 16:56:15 KST
 - 스크립트: `scripts/06_form.sh`
 
 
@@ -25,7 +25,7 @@ $ grep -n -A9 '^const validateContact' js/utils.js
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py form
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:41361/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:40303/
 
 [빈 칸으로 제출]
 ✅ name: 에러 문구 + 빨간 테두리  (이름을 입력해 주세요.)

@@ -1,6 +1,6 @@
 # 5. 인터랙션 구현
 
-- 실행 시각: 2026-12-10 16:15:55 KST
+- 실행 시각: 2026-12-10 16:56:03 KST
 - 스크립트: `scripts/05_interaction.sh`
 
 
@@ -8,9 +8,9 @@
 
 ```text
 $ grep -n -E THRESHOLD js/config.js
-7:  NAV_SCROLL_THRESHOLD: 60, // 이만큼(px) 내리면 네비게이션 배경색 변경
-8:  SCROLL_TOP_THRESHOLD: 300, // 이만큼(px) 내리면 맨 위로 버튼 표시
-9:  REVEAL_THRESHOLD: 0.2, // 섹션이 20% 보이면 나타나는 애니메이션 시작
+9:  NAV_SCROLL_THRESHOLD: 60, // 이만큼(px) 내리면 네비게이션 배경색 변경
+10:  SCROLL_TOP_THRESHOLD: 300, // 이만큼(px) 내리면 맨 위로 버튼 표시
+11:  REVEAL_THRESHOLD: 0.2, // 섹션이 20% 보이면 나타나는 애니메이션 시작
 ```
 
 
@@ -18,7 +18,7 @@ $ grep -n -E THRESHOLD js/config.js
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py interaction
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:36821/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:48107/
 
 [a. 햄버거 메뉴 (모바일 390px)]
 ✅ 처음: 메뉴 숨김, 햄버거 보임
