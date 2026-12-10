@@ -247,13 +247,13 @@ AI-SW1-1/
 
 ## 6. 기술 스택 및 실행 환경
 
-| 도구 | 버전 (내 PC, [00_env.md](docs/logs/00_env.md)) |
+| 도구 | 버전 (내 노트북, [00_env.md](docs/logs/00_env.md)) |
 | --- | --- |
-| 운영체제 | ⏳ 내 PC 실행 후 채움 |
-| Git | ⏳ |
-| Python | ⏳ (로컬 서버, 테스트) |
+| 운영체제 | Windows + WSL2<br>Ubuntu 26.04.1 LTS |
+| Git | 2.53.0 |
+| Python | 3.14.4 (로컬 서버, 테스트) |
 | playwright | 1.65.3 (버전 고정) |
-| 테스트 브라우저 | ⏳ (playwright가 받은 Chromium) |
+| 테스트 브라우저 | Chromium 159.0.8154.6<br>(playwright가 받은 것) |
 | 확인 브라우저 | Chrome 최신 (미션 제약) |
 | 편집기 | VS Code + Live Server 확장 |
 | 웹 기술 | HTML5, CSS3, JavaScript ES2022<br>(외부 라이브러리 없음) |
@@ -443,7 +443,13 @@ flowchart LR
 
 ### 12-8. 비동기 처리와 API
 
-🤖 [08_api.md](docs/logs/08_api.md) — 가짜 응답으로 7가지 상황을 만들어 확인.
+🤖 [08_api.md](docs/logs/08_api.md) — 진짜 API를 curl로 한 번 부른 뒤, 가짜 응답으로 7가지 상황을 만들어 확인.
+
+```text
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 57
+저장소 14개 (포크 제외 14개)
+```
 
 ```text
 ✅ 스피너 + '로딩 중...'
@@ -479,6 +485,15 @@ flowchart LR
 ### 12-10. 배포
 
 🤖 [10_deploy.md](docs/logs/10_deploy.md) — 배포 주소에서 진짜 GitHub API로 다크 모드, 스크롤, 폼, 모바일 메뉴를 다시 확인.
+
+```text
+HTTP 200  https://ilililililil4319.github.io/AI-SW1-1/
+<title>Haha | 포트폴리오</title>
+HTTP 200  /css/style.css   HTTP 200  /js/projects.js   HTTP 200  /images/profile.jpg
+✅ GitHub API → 카드 표시 (진짜 데이터)  (9개: AI-SW1-2, AI-SW1-1, E1-3, E1-2, E1-1)
+✅ 다크 모드 → 새로고침 후 유지
+✅ 모바일: 햄버거 → 메뉴 열림
+```
 
 📸 GitHub Pages 설정: ![Pages](docs/screenshots/pages-settings.png)
 
@@ -608,7 +623,7 @@ code AI-SW1-1
 | 8. fetch, async/await,<br>try/catch | `js/api.js` | ✅ [08](docs/logs/08_api.md) |
 | 8. 로딩, 성공, 에러+다시 시도,<br>빈 상태, 403 | `js/projects.js` | ✅ [08](docs/logs/08_api.md) |
 | 9. 상태 → 렌더링 흐름 4개 | `js/store.js` + 각 render | ✅ [09](docs/logs/09_state.md) |
-| 10. GitHub Pages,<br>배포 주소에서 전체 동작 | Settings → Pages | ⏳ [10](docs/logs/10_deploy.md) |
+| 10. GitHub Pages,<br>배포 주소에서 전체 동작 | Settings → Pages | ✅ [10](docs/logs/10_deploy.md) |
 | 10. README: 설명, 기술,<br>배포 URL, 스크린샷 | 이 문서 | ✅ |
 | 제약: 외부 라이브러리,<br>인라인 스타일 없음 | 모든 파일 | ✅ [03](docs/logs/03_css.md), [04](docs/logs/04_js_basics.md) |
 
@@ -633,14 +648,15 @@ GitHub API는 한 번에 최대 100개라 실제로는 생기지 않지만, 저�
 
 | 저장소 수 | 9개만 그리기<br>(더 보기) | 전체 카드 그리기 | 필터 계산 |
 | --- | --- | --- | --- |
-| 1,000 | ⏳ ms | ⏳ ms | ⏳ ms |
-| 10,000 | ⏳ ms | ⏳ ms | ⏳ ms |
-| 100,000 | ⏳ ms | 생략 (너무 느림) | ⏳ ms |
+| 1,000 | 2.2 ms | 320.5 ms | 0.1 ms |
+| 10,000 | 7.4 ms | 5,462.5 ms | 0.5 ms |
+| 100,000 | 23.3 ms | 생략 (너무 느림) | 27.8 ms |
 
 **분석**
 
-- 느린 곳은 **계산(필터)이 아니라 화면 그리기(DOM)**다. 배열 10만 개를 거르는 데는 몇 ms지만, 카드 1만 개를 DOM에 넣고 배치하는 데는 1초 안팎이 걸린다.
-- 그래서 카드는 `PAGE_SIZE`(9개)만 그리고 "더 보기"로 늘린다. 저장소가 10만 개여도 화면 카드는 9개라 시간이 거의 같다.
+- 느린 곳은 **계산(필터)이 아니라 화면 그리기(DOM)**다. 배열 10만 개를 거르는 데는 27.8 ms지만, 카드 1만 개를 DOM에 넣고 배치하는 데는 **5.5초**가 걸렸다(9개만 그릴 때의 738배).
+- 카드 1천 개 → 1만 개(10배)에 전체 그리기는 320 ms → 5,463 ms(약 17배)로, 개수보다 더 빨리 느려진다. 브라우저가 한 번에 배치해야 할 요소가 많아질수록 부담이 커지기 때문이다.
+- 그래서 카드는 `PAGE_SIZE`(9개)만 그리고 "더 보기"로 늘린다. 저장소가 10만 개여도 화면 카드는 9개라 23 ms면 끝난다. (측정: 내 노트북, Chromium 159)
 
 **한계와 대처**
 
