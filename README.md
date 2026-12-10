@@ -507,6 +507,8 @@ HTTP 200  /css/style.css   HTTP 200  /js/projects.js   HTTP 200  /images/profile
 | ✅ 4. 시스템<br>다크 모드 | `prefers-color-scheme`<br>감지, 저장값이 우선 | 시스템 dark →<br>dark로 시작 |
 | ➕ 더 보기 | 카드를 9개씩<br>(대량 데이터 대비) | 20개 →<br>9, 18, 20 |
 
+📸 언어 필터(Python 선택, 다크 모드, 진짜 저장소): ![필터](docs/screenshots/projects-filter.png)
+
 ## 14. 로컬 실행 방법
 
 ```bash
