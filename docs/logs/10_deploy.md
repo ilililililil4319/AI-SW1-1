@@ -1,6 +1,6 @@
 # 10. 배포 (GitHub Pages)
 
-- 실행 시각: 2026-12-10 16:16:16 KST
+- 실행 시각: 2026-12-10 17:17:11 KST
 - 스크립트: `scripts/10_deploy.sh`
 
 
@@ -42,7 +42,7 @@ $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py deploy --url https://ililili
 ✅ 페이지 열림 + 제목  (Haha | 포트폴리오)
 ✅ 섹션 5개 + footer
 ✅ CSS 적용됨 (nav가 flex)
-✅ GitHub API → 카드 표시 (진짜 데이터)  (9개: AI-SW1-2, AI-SW1-1, E1-3, E1-2, E1-1)
+✅ GitHub API → 카드 표시 (진짜 데이터)  (5개: AI-SW1-2, AI-SW1-1, E1-3, E1-2, E1-1)
 ✅ 다크 모드 → 새로고침 후 유지
 ✅ 스크롤 400px → 네비 배경 + 맨 위로 버튼
 ✅ 폼 빈 칸 제출 → 에러 문구 3개

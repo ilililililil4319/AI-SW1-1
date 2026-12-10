@@ -1,6 +1,6 @@
 # 9. 상태 관리 패턴
 
-- 실행 시각: 2026-12-10 16:16:13 KST
+- 실행 시각: 2026-12-10 17:17:08 KST
 - 스크립트: `scripts/09_state.sh`
 
 
@@ -37,15 +37,15 @@ js/theme.js:40:  store.subscribe((state, prev) => {
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py state
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:48547/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:58083/
 
 [?debug=1 로 연 뒤 사용자 행동 → Console에 찍힌 상태 변화]
    [state] 처음 테마 결정 → theme=light
    [state] API 호출 시작 → projects={status:loading, items:0}
    [state] API 성공 4개 → projects={status:success, items:4}, filter=전체, visibleCount=9
    [state] 다크 모드 토글 → theme=dark
-   [state] 필터 Python → filter=Python, visibleCount=9
    [state] 스크롤 1630px → navScrolled=true, showScrollTop=true
+   [state] 필터 Python → filter=Python, visibleCount=9
    [state] 제출 실패: name, email, message → form={status:invalid}
    [state] 입력 중 다시 검사 → form={status:invalid}
 ✅ 1. 다크 모드: 토글 클릭 → theme 상태 → 전체 색 변경

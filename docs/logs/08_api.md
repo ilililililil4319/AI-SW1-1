@@ -1,6 +1,6 @@
 # 8. 비동기 처리, API 연동
 
-- 실행 시각: 2026-12-10 16:56:20 KST
+- 실행 시각: 2026-12-10 17:17:04 KST
 - 스크립트: `scripts/08_api.sh`
 
 
@@ -10,15 +10,15 @@
 
 ```text
 $ curl -s -D /tmp/gh_headers.txt -o /tmp/gh_repos.json -w 'HTTP %{http_code}\n' 'https://api.github.com/users/ilililililil4319/repos?sort=updated&per_page=100'
-HTTP 403
+HTTP 200
 ```
 
 ```text
 $ grep -i -E '^x-ratelimit-(limit|remaining|reset)|^access-control-expose-headers' /tmp/gh_headers.txt
-access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-RateLimit-Used, X-RateLimit-Resource, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, Deprecation, Sunset
+access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 0
-x-ratelimit-reset: 1796890352
+x-ratelimit-remaining: 54
+x-ratelimit-reset: 1796893952
 ```
 
 (종료 코드 0 — 일부러 확인하는 실습이라 계속 진행)
@@ -33,12 +33,22 @@ print(f'저장소 {len(data)}개 (포크 제외 {sum(not r["fork"] for r in data
 for r in data[:10]:
     print(f'- {r["name"]:<20} {str(r["language"]):<10} ★{r["stargazers_count"]}')
 '
-목록이 아닌 응답: {'message': "API rate limit exceeded for x.x.x.x. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)", 'documentation_url': 'https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting'}  → 한도 초과(403)면 1시간 뒤 다시 실행
+저장소 14개 (포크 제외 14개)
+- AI-SW1-2             JavaScript ★0
+- AI-SW1-1             Python     ★0
+- E1-3                 Python     ★0
+- E1-2                 Python     ★0
+- E1-1                 Shell      ★0
+- A1-3                 HTML       ★0
+- AI-B1-2              None       ★0
+- AI-B1-3              None       ★0
+- AI-B1-1              None       ★0
+- M1-2                 Jupyter Notebook ★0
 ```
 
-(종료 코드 1 — 일부러 확인하는 실습이라 계속 진행)
+(종료 코드 0 — 일부러 확인하는 실습이라 계속 진행)
 
-- ❌ 진짜 GitHub API 응답이 저장소 목록(배열)
+- ✅ 진짜 GitHub API 응답이 저장소 목록(배열)
 
 ## 코드: fetch + async/await + try/catch
 
@@ -62,7 +72,7 @@ js/projects.js:88:    } catch (error) {
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py api
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:56915/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:46583/
 
 [로딩 상태 (응답을 일부러 붙잡아 둠)]
 ✅ 스피너 + '로딩 중...'
@@ -81,7 +91,7 @@ $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py api
 
 [에러 상태: 403 (시간당 60회 제한)]
 ✅ '프로젝트를 불러올 수 없습니다'
-✅ 이유: 요청 한도 + 다시 시도할 시각  (GitHub API 요청 한도(시간당 60회)를 넘었습니다. 오후 05:26 이후에 다시 시도해 주세요.)
+✅ 이유: 요청 한도 + 다시 시도할 시각  (GitHub API 요청 한도(시간당 60회)를 넘었습니다. 오후 05:47 이후에 다시 시도해 주세요.)
 ✅ [다시 시도] 버튼
 ✅ 카드 0개
 ✅ 다시 시도 클릭 → API 다시 호출 → 카드 표시  (API 호출 2번)
@@ -106,4 +116,4 @@ $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py api
 
 ## 결과
 
-- 확인 통과: 22개, 실패: 1개
+- 확인 통과: 23개, 실패: 0개

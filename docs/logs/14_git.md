@@ -1,6 +1,6 @@
 # 커밋과 브랜치 기록
 
-- 실행 시각: 2026-12-10 16:17:30 KST
+- 실행 시각: 2026-12-10 17:18:21 KST
 - 스크립트: `scripts/14_git.sh`
 
 
@@ -8,6 +8,19 @@
 
 ```text
 $ git log --graph --oneline --all -n 60
+* 5a1ad58 Fix: 로그에서 인터넷 주소(IP)도 가리기
+* 8168606 Docs: 올인원 저장소 필터 반영 후 실행 로그 다시 기록
+* 508b568 Docs: 저장소 이름 규칙 반영, 지난 필터 화면 삭제
+*   00a17ee Merge: feature/repo-filter (올인원 과정 저장소만)
+|\  
+| * ef3529f Test: 올인원 과정이 아닌 저장소가 숨겨지는지 확인
+| * d4b4ee3 Feat: 올인원 과정 저장소만 보이기 (SHOW_REPO_PATTERN)
+|/  
+* cef281e Docs: 상태 로그 화면과 언어 필터 화면 추가
+* 62fe112 Docs: Live Server 실행 화면 추가 (컴퓨터 이름 가림)
+* dae3ffc Docs: README에 노트북 실행 결과와 Pages 화면 반영
+* cd003d0 Fix: 로그의 명령 줄도 마스킹 (/home/사용자 → ~)
+* 14f2ef7 Docs: 실행 로그와 자동 캡처 추가
 * 0c752cb Docs: 프로필 이미지 출처와 경로 반영
 * a0eec2c Feat: 프로필 이미지를 Haha 일러스트로 교체
 * e06b345 Feat: 한 줄 소개 문구 변경 (업무자동화와 창업을 꿈꾸고 있어요)
@@ -53,10 +66,11 @@ $ git log --graph --oneline --all -n 60
 
 ```text
 $ git log --format=%s | sed -E 's/:.*//' | sort | uniq -c | sort -rn
-     13 Feat
-      5 Merge
-      4 Docs
-      3 Test
+     14 Feat
+     10 Docs
+      6 Merge
+      4 Test
+      2 Fix
       2 Chore
       1 Style
 ```
@@ -66,6 +80,16 @@ $ git log --format=%s | sed -E 's/:.*//' | sort | uniq -c | sort -rn
 
 ```text
 $ git log --no-merges --format='%h %s' --shortstat -n 40 | paste - - - | sed -E 's/ +/ /g' | cut -c1-120
+5a1ad58 Fix: 로그에서 인터넷 주소(IP)도 가리기		 2 files changed, 3 insertions(+), 2 deletions(-)
+8168606 Docs: 올인원 저장소 필터 반영 후 실행 로그 다시 기록		 9 files changed, 41 insertions(+), 48 deletions(-)
+508b568 Docs: 저장소 이름 규칙 반영, 지난 필터 화면 삭제		 1 file changed, 7 insertions(+), 5 deletions(-)
+ef3529f Test: 올인원 과정이 아닌 저장소가 숨겨지는지 확인		 1 file changed, 11 insertions(+), 4 deletions(-)
+d4b4ee3 Feat: 올인원 과정 저장소만 보이기 (SHOW_REPO_PATTERN)		 5 files changed, 7 insertions(+), 2 deletions(-)
+cef281e Docs: 상태 로그 화면과 언어 필터 화면 추가		 3 files changed, 2 insertions(+)
+62fe112 Docs: Live Server 실행 화면 추가 (컴퓨터 이름 가림)		 1 file changed, 0 insertions(+), 0 deletions(-)
+dae3ffc Docs: README에 노트북 실행 결과와 Pages 화면 반영		 2 files changed, 28 insertions(+), 12 deletions(-)
+cd003d0 Fix: 로그의 명령 줄도 마스킹 (/home/사용자 → ~)		 13 files changed, 17 insertions(+), 17 deletions(-)
+14f2ef7 Docs: 실행 로그와 자동 캡처 추가		 26 files changed, 1152 insertions(+)
 0c752cb Docs: 프로필 이미지 출처와 경로 반영		 3 files changed, 7 insertions(+), 6 deletions(-)
 a0eec2c Feat: 프로필 이미지를 Haha 일러스트로 교체		 4 files changed, 2 insertions(+), 33 deletions(-)
 e06b345 Feat: 한 줄 소개 문구 변경 (업무자동화와 창업을 꿈꾸고 있어요)		 2 files changed, 4 insertions(+), 4 deletions(-)
@@ -96,7 +120,7 @@ dc8fe2d Feat: 스크롤 애니메이션 (IntersectionObserver, threshold 0.2)		 
 
 ```text
 $ git log --format='%an <%ae>' | sort | uniq -c
-     28 ilililililil4319 <jlhk722@naver.com>
+     39 ilililililil4319 <jlhk722@naver.com>
 ```
 
 - ✅ 작성자 이메일이 하나로 통일

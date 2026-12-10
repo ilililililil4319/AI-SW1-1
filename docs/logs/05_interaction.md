@@ -1,6 +1,6 @@
 # 5. 인터랙션 구현
 
-- 실행 시각: 2026-12-10 16:56:03 KST
+- 실행 시각: 2026-12-10 17:16:48 KST
 - 스크립트: `scripts/05_interaction.sh`
 
 
@@ -18,7 +18,7 @@ $ grep -n -E THRESHOLD js/config.js
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py interaction
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:48107/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:49737/
 
 [a. 햄버거 메뉴 (모바일 390px)]
 ✅ 처음: 메뉴 숨김, 햄버거 보임
