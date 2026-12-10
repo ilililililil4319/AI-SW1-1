@@ -1,6 +1,6 @@
 # 4. JavaScript 기초 (DOM, 이벤트)
 
-- 실행 시각: 2026-12-10 17:16:47 KST
+- 실행 시각: 2026-12-10 17:51:56 KST
 - 스크립트: `scripts/04_js_basics.sh`
 
 
@@ -19,13 +19,14 @@ $ grep -n '<script' index.html
 22:  <script src="js/projects.js" defer></script>
 23:  <script src="js/form.js" defer></script>
 24:  <script src="js/typing.js" defer></script>
+25:  <script src="js/app.js" defer></script>
 ```
 
 
 ## var, onclick 이 없는지 (0줄이어야 정상)
 
 ```text
-$ grep -n -E '\bvar |onclick' index.html js/api.js js/config.js js/form.js js/nav.js js/projects.js js/reveal.js js/scroll.js js/store.js js/theme.js js/typing.js js/utils.js
+$ grep -n -E '\bvar |onclick' index.html js/api.js js/app.js js/config.js js/form.js js/nav.js js/projects.js js/reveal.js js/scroll.js js/store.js js/theme.js js/typing.js js/utils.js
 
 ```
 
@@ -35,19 +36,19 @@ $ grep -n -E '\bvar |onclick' index.html js/api.js js/config.js js/form.js js/na
 ## 이벤트 연결 (addEventListener)
 
 ```text
-$ grep -n addEventListener js/api.js js/config.js js/form.js js/nav.js js/projects.js js/reveal.js js/scroll.js js/store.js js/theme.js js/typing.js js/utils.js
-js/form.js:54:  form.addEventListener('submit', async (event) => {
-js/form.js:77:  form.addEventListener('input', () => {
-js/nav.js:19:  hamburger.addEventListener('click', () => {
-js/nav.js:24:  document.addEventListener('keydown', ({ key }) => {
-js/nav.js:33:    link.addEventListener('click', (event) => {
-js/projects.js:94:  statusBox.addEventListener('click', ({ target }) => {
-js/projects.js:98:  filterBox.addEventListener('click', ({ target }) => {
-js/projects.js:103:  moreBox.addEventListener('click', ({ target }) => {
-js/scroll.js:25:  window.addEventListener(
-js/scroll.js:36:  scrollTopButton.addEventListener('click', () => {
-js/theme.js:45:  toggleButton.addEventListener('click', () => {
-js/theme.js:52:  systemDark.addEventListener('change', ({ matches }) => {
+$ grep -n addEventListener js/api.js js/app.js js/config.js js/form.js js/nav.js js/projects.js js/reveal.js js/scroll.js js/store.js js/theme.js js/typing.js js/utils.js
+js/form.js:55:  form.addEventListener('submit', async (event) => {
+js/form.js:78:  form.addEventListener('input', () => {
+js/nav.js:20:  hamburger.addEventListener('click', () => {
+js/nav.js:25:  document.addEventListener('keydown', ({ key }) => {
+js/nav.js:34:    link.addEventListener('click', (event) => {
+js/projects.js:95:  statusBox.addEventListener('click', ({ target }) => {
+js/projects.js:99:  filterBox.addEventListener('click', ({ target }) => {
+js/projects.js:104:  moreBox.addEventListener('click', ({ target }) => {
+js/scroll.js:26:  window.addEventListener(
+js/scroll.js:37:  scrollTopButton.addEventListener('click', () => {
+js/theme.js:46:  toggleButton.addEventListener('click', () => {
+js/theme.js:53:  systemDark.addEventListener('change', ({ matches }) => {
 ```
 
 
@@ -55,8 +56,8 @@ js/theme.js:52:  systemDark.addEventListener('change', ({ matches }) => {
 
 ```text
 $ python3 tests/static_check.py js
-✅ 모든 <script>에 defer  (11개)
-✅ var 사용 0번  (const 105번, let 3번)
+✅ 모든 <script>에 defer  (12개)
+✅ var 사용 0번  (const 113번, let 3번)
 ✅ onclick 사용 0번 (HTML, JS)
 ✅ addEventListener 사용  (12번)
 ✅ querySelector 사용  (18번)
@@ -82,7 +83,7 @@ $ python3 tests/static_check.py js
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py unit
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:35713/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:35999/
 
 [utils.js 순수 함수]
 ✅ escapeHtml('<b>"안녕"</b>') → "&lt;b&gt;&quot;안녕&quot;&lt;/b&gt;"

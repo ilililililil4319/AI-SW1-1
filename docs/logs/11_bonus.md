@@ -1,11 +1,11 @@
 # 보너스 과제
 
-- 실행 시각: 2026-12-10 17:17:17 KST
+- 실행 시각: 2026-12-10 17:52:25 KST
 - 스크립트: `scripts/11_bonus.sh`
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py bonus
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:60297/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:37559/
 
 [보너스 1. 언어별 필터 (array.filter)]
 ✅ 필터 버튼 = 전체 + 응답에 있는 언어 (포크 언어 제외)  (전체 | HTML | Python | Shell)

@@ -1,6 +1,6 @@
 # 1. 프로젝트 기본 구성
 
-- 실행 시각: 2026-12-10 17:16:40 KST
+- 실행 시각: 2026-12-10 17:51:50 KST
 - 스크립트: `scripts/01_structure.sh`
 
 
@@ -13,6 +13,7 @@ images/favicon.svg
 images/profile.jpg
 index.html
 js/api.js
+js/app.js
 js/config.js
 js/form.js
 js/nav.js
@@ -43,6 +44,7 @@ $ grep -n -E '<link rel="stylesheet"|<script ' index.html
 22:  <script src="js/projects.js" defer></script>
 23:  <script src="js/form.js" defer></script>
 24:  <script src="js/typing.js" defer></script>
+25:  <script src="js/app.js" defer></script>
 ```
 
 
@@ -55,14 +57,17 @@ $ python3 tests/static_check.py structure
 ✅ js 있음
 ✅ images 있음
 ✅ css/style.css 있음
-✅ js/ 안 파일  (api.js, config.js, form.js, nav.js, projects.js, reveal.js, scroll.js, store.js, theme.js, typing.js, utils.js)
+✅ js/ 안 파일  (api.js, app.js, config.js, form.js, nav.js, projects.js, reveal.js, scroll.js, store.js, theme.js, typing.js, utils.js)
 ✅ images/ 안 파일  (favicon.svg, profile.jpg)
 ✅ 외부 스타일시트 연결 <link href="css/style.css">
-✅ HTML이 부르는 JS 파일이 모두 존재  (11개)
+✅ HTML이 부르는 JS 파일이 모두 존재  (12개)
 ✅ js/ 안 파일을 모두 HTML에 연결
 ✅ Live Server 설정 (.vscode)
+✅ 앱 시작점 js/app.js 있음
+✅ app.js를 맨 마지막에 부름 (다른 파일이 모두 준비된 뒤)  (js/app.js)
+✅ 기능 파일의 init 함수를 app.js가 모두 호출  (initForm, initNav, initProjects, initReveal, initScroll, initTheme, initTyping)
 
-[결과] 11/11 통과
+[결과] 14/14 통과
 ```
 
 
@@ -95,4 +100,4 @@ $ curl -s -o /dev/null -w '%{http_code} %{content_type}  /images/profile.jpg\n' 
 
 ## 결과
 
-- 확인 통과: 13개, 실패: 0개
+- 확인 통과: 16개, 실패: 0개

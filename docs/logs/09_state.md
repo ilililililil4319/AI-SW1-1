@@ -1,6 +1,6 @@
 # 9. 상태 관리 패턴
 
-- 실행 시각: 2026-12-10 17:17:08 KST
+- 실행 시각: 2026-12-10 17:52:17 KST
 - 스크립트: `scripts/09_state.sh`
 
 
@@ -24,12 +24,12 @@ $ grep -n -A9 '^const store = createStore' js/store.js
 ## 상태가 바뀌면 다시 그리는 곳 (subscribe)
 
 ```text
-$ grep -n store.subscribe js/api.js js/config.js js/form.js js/nav.js js/projects.js js/reveal.js js/scroll.js js/store.js js/theme.js js/typing.js js/utils.js
-js/form.js:36:  store.subscribe((state, prev) => {
-js/nav.js:14:  store.subscribe((state, prev) => {
-js/projects.js:72:  store.subscribe((state, prev) => {
-js/scroll.js:19:  store.subscribe((state, prev) => {
-js/theme.js:40:  store.subscribe((state, prev) => {
+$ grep -n store.subscribe js/api.js js/app.js js/config.js js/form.js js/nav.js js/projects.js js/reveal.js js/scroll.js js/store.js js/theme.js js/typing.js js/utils.js
+js/form.js:37:  store.subscribe((state, prev) => {
+js/nav.js:15:  store.subscribe((state, prev) => {
+js/projects.js:73:  store.subscribe((state, prev) => {
+js/scroll.js:20:  store.subscribe((state, prev) => {
+js/theme.js:41:  store.subscribe((state, prev) => {
 ```
 
 
@@ -37,15 +37,15 @@ js/theme.js:40:  store.subscribe((state, prev) => {
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py state
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:58083/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:50355/
 
 [?debug=1 로 연 뒤 사용자 행동 → Console에 찍힌 상태 변화]
    [state] 처음 테마 결정 → theme=light
    [state] API 호출 시작 → projects={status:loading, items:0}
    [state] API 성공 4개 → projects={status:success, items:4}, filter=전체, visibleCount=9
    [state] 다크 모드 토글 → theme=dark
-   [state] 스크롤 1630px → navScrolled=true, showScrollTop=true
    [state] 필터 Python → filter=Python, visibleCount=9
+   [state] 스크롤 1630px → navScrolled=true, showScrollTop=true
    [state] 제출 실패: name, email, message → form={status:invalid}
    [state] 입력 중 다시 검사 → form={status:invalid}
 ✅ 1. 다크 모드: 토글 클릭 → theme 상태 → 전체 색 변경

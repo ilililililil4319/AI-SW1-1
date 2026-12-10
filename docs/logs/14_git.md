@@ -1,6 +1,6 @@
 # 커밋과 브랜치 기록
 
-- 실행 시각: 2026-12-10 17:18:21 KST
+- 실행 시각: 2026-12-10 17:53:24 KST
 - 스크립트: `scripts/14_git.sh`
 
 
@@ -8,6 +8,15 @@
 
 ```text
 $ git log --graph --oneline --all -n 60
+* c7b3cb4 Docs: 휴대폰 화면, 폼 에러 직접 확인 화면, 설명이 들어간 Projects 화면 추가
+* 9d51662 Docs: app.js 구조와 사전평가 보완 제안 답 (19-6장)
+*   4bcb3ea Merge: feature/app-entry (사전평가 보완: JS 시작점)
+|\  
+| * 0c49445 Test: app.js가 마지막에 로드되고 모든 init을 부르는지 확인
+| * 9675c5a Feat: 앱 시작점 app.js 추가 (기능 파일은 init 함수만 정의), 프로필 이미지 lazy 로딩
+|/  
+* f8f6c50 Docs: 두 번째 실행 숫자 반영, API 응답 화면과 올인원 저장소 화면 추가
+* deadaa6 Docs: 실행 로그 다시 기록 (올인원 저장소 필터 반영)
 * 5a1ad58 Fix: 로그에서 인터넷 주소(IP)도 가리기
 * 8168606 Docs: 올인원 저장소 필터 반영 후 실행 로그 다시 기록
 * 508b568 Docs: 저장소 이름 규칙 반영, 지난 필터 화면 삭제
@@ -66,10 +75,10 @@ $ git log --graph --oneline --all -n 60
 
 ```text
 $ git log --format=%s | sed -E 's/:.*//' | sort | uniq -c | sort -rn
-     14 Feat
-     10 Docs
-      6 Merge
-      4 Test
+     15 Feat
+     14 Docs
+      7 Merge
+      5 Test
       2 Fix
       2 Chore
       1 Style
@@ -80,6 +89,12 @@ $ git log --format=%s | sed -E 's/:.*//' | sort | uniq -c | sort -rn
 
 ```text
 $ git log --no-merges --format='%h %s' --shortstat -n 40 | paste - - - | sed -E 's/ +/ /g' | cut -c1-120
+c7b3cb4 Docs: 휴대폰 화면, 폼 에러 직접 확인 화면, 설명이 들어간 Projects 화면 추가		 4 files changed, 7 insertions(+), 1 deletion(-)
+9d51662 Docs: app.js 구조와 사전평가 보완 제안 답 (19-6장)		 1 file changed, 37 insertions(+), 8 deletions(-)
+0c49445 Test: app.js가 마지막에 로드되고 모든 init을 부르는지 확인		 1 file changed, 5 insertions(+)
+9675c5a Feat: 앱 시작점 app.js 추가 (기능 파일은 init 함수만 정의), 프로필 이미지 lazy 로딩		 9 files changed, 45 insertions(+), 17 deletions(-)
+f8f6c50 Docs: 두 번째 실행 숫자 반영, API 응답 화면과 올인원 저장소 화면 추가		 3 files changed, 11 insertions(+), 8 deletions(-)
+deadaa6 Docs: 실행 로그 다시 기록 (올인원 저장소 필터 반영)		 24 files changed, 89 insertions(+), 55 deletions(-)
 5a1ad58 Fix: 로그에서 인터넷 주소(IP)도 가리기		 2 files changed, 3 insertions(+), 2 deletions(-)
 8168606 Docs: 올인원 저장소 필터 반영 후 실행 로그 다시 기록		 9 files changed, 41 insertions(+), 48 deletions(-)
 508b568 Docs: 저장소 이름 규칙 반영, 지난 필터 화면 삭제		 1 file changed, 7 insertions(+), 5 deletions(-)
@@ -120,7 +135,7 @@ dc8fe2d Feat: 스크롤 애니메이션 (IntersectionObserver, threshold 0.2)		 
 
 ```text
 $ git log --format='%an <%ae>' | sort | uniq -c
-     39 ilililililil4319 <jlhk722@naver.com>
+     46 ilililililil4319 <jlhk722@naver.com>
 ```
 
 - ✅ 작성자 이메일이 하나로 통일

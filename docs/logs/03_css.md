@@ -1,6 +1,6 @@
 # 3. CSS 스타일링 (레이아웃, 반응형)
 
-- 실행 시각: 2026-12-10 17:16:42 KST
+- 실행 시각: 2026-12-10 17:51:52 KST
 - 스크립트: `scripts/03_css.sh`
 
 
@@ -75,7 +75,7 @@ $ python3 tests/static_check.py css
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py responsive
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:33253/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:47939/
 
 [화면 폭별 레이아웃 (가짜 API 4개 저장소)]
 ✅  375px: 햄버거 보임, 메뉴 접힘, Skills 1열, Projects 1열, 가로 넘침 없음
