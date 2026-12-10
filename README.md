@@ -399,6 +399,10 @@ flowchart LR
 | --- | --- | --- |
 | ![태블릿](docs/screenshots/auto/tablet.png) | ![모바일](docs/screenshots/auto/mobile.png) | ![모바일 다크](docs/screenshots/auto/mobile-dark.png) |
 
+📸 휴대폰에서 배포 주소를 직접 연 화면 (햄버거 버튼, 사진 위·글 아래 1열 배치):
+
+<img src="docs/screenshots/phone-about.jpg" alt="휴대폰에서 연 About 화면" width="320">
+
 ### 12-4. JavaScript 기초
 
 🤖 [04_js_basics.md](docs/logs/04_js_basics.md) — `var`·`onclick` 0개, 모든 script `defer`, 계산 함수 단위 테스트 14개.
@@ -441,6 +445,8 @@ flowchart LR
 
 ![폼 에러](docs/screenshots/auto/form-errors.png)
 
+📸 직접 빈 칸으로 Send를 누른 화면 (세 칸 모두 바로 아래에 에러 문구): ![폼 에러 직접](docs/screenshots/form-errors-manual.png)
+
 ### 12-7. ES6+ 문법
 
 🤖 [07_es6.md](docs/logs/07_es6.md) — 화살표 함수, 템플릿 리터럴, 구조분해, `map`(카드 만들기), `filter`(포크 제외·언어 필터), `forEach`.
@@ -472,7 +478,7 @@ x-ratelimit-remaining: 54
 
 📸 API 주소를 브라우저로 직접 연 화면 (진짜 응답 JSON, 저장소마다 이름·설명·언어·fork 값이 들어 있다): ![API 응답](docs/screenshots/api-response.png)
 
-📸 올인원 과정 저장소만 보이는 Projects (다크 모드, 진짜 데이터 5개): ![올인원 저장소](docs/screenshots/projects-allinone.png)
+📸 올인원 과정 저장소만 보이는 Projects (진짜 데이터 5개, GitHub에 적은 저장소 설명이 카드에 그대로 나옴): ![올인원 저장소](docs/screenshots/projects-allinone.png)
 
 ### 12-9. 상태 관리 패턴
 
