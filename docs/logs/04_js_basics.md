@@ -1,6 +1,6 @@
 # 4. JavaScript 기초 (DOM, 이벤트)
 
-- 실행 시각: 2026-12-10 17:51:56 KST
+- 실행 시각: 2026-12-10 17:59:29 KST
 - 스크립트: `scripts/04_js_basics.sh`
 
 
@@ -83,7 +83,7 @@ $ python3 tests/static_check.py js
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py unit
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:35999/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:55499/
 
 [utils.js 순수 함수]
 ✅ escapeHtml('<b>"안녕"</b>') → "&lt;b&gt;&quot;안녕&quot;&lt;/b&gt;"

@@ -1,6 +1,6 @@
 # 8. 비동기 처리, API 연동
 
-- 실행 시각: 2026-12-10 17:52:14 KST
+- 실행 시각: 2026-12-10 17:59:48 KST
 - 스크립트: `scripts/08_api.sh`
 
 
@@ -17,7 +17,7 @@ HTTP 200
 $ grep -i -E '^x-ratelimit-(limit|remaining|reset)|^access-control-expose-headers' /tmp/gh_headers.txt
 access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 32
+x-ratelimit-remaining: 26
 x-ratelimit-reset: 1796893952
 ```
 
@@ -72,7 +72,7 @@ js/projects.js:89:    } catch (error) {
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py api
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:60513/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:35397/
 
 [로딩 상태 (응답을 일부러 붙잡아 둠)]
 ✅ 스피너 + '로딩 중...'
@@ -91,7 +91,7 @@ $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py api
 
 [에러 상태: 403 (시간당 60회 제한)]
 ✅ '프로젝트를 불러올 수 없습니다'
-✅ 이유: 요청 한도 + 다시 시도할 시각  (GitHub API 요청 한도(시간당 60회)를 넘었습니다. 오후 06:22 이후에 다시 시도해 주세요.)
+✅ 이유: 요청 한도 + 다시 시도할 시각  (GitHub API 요청 한도(시간당 60회)를 넘었습니다. 오후 06:29 이후에 다시 시도해 주세요.)
 ✅ [다시 시도] 버튼
 ✅ 카드 0개
 ✅ 다시 시도 클릭 → API 다시 호출 → 카드 표시  (API 호출 2번)

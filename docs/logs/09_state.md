@@ -1,6 +1,6 @@
 # 9. 상태 관리 패턴
 
-- 실행 시각: 2026-12-10 17:52:17 KST
+- 실행 시각: 2026-12-10 17:59:51 KST
 - 스크립트: `scripts/09_state.sh`
 
 
@@ -37,7 +37,7 @@ js/theme.js:41:  store.subscribe((state, prev) => {
 
 ```text
 $ ~/codyssey/AI-SW1-1/.venv/bin/python tests/e2e.py state
-브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:50355/
+브라우저: Chromium 159.0.8154.6, 주소: http://127.0.0.1:57145/
 
 [?debug=1 로 연 뒤 사용자 행동 → Console에 찍힌 상태 변화]
    [state] 처음 테마 결정 → theme=light

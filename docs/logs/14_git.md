@@ -1,6 +1,6 @@
 # 커밋과 브랜치 기록
 
-- 실행 시각: 2026-12-10 17:53:24 KST
+- 실행 시각: 2026-12-10 18:00:57 KST
 - 스크립트: `scripts/14_git.sh`
 
 
@@ -8,6 +8,9 @@
 
 ```text
 $ git log --graph --oneline --all -n 60
+* a2f5e10 Docs: 비교표는 첫 화면 사진으로 줄이고, 겹치는 폼 사진 하나 삭제
+* d2f09a1 Test: 자동 캡처에 첫 화면만 자른 사진(-top) 추가
+* a1d522e Docs: app.js 반영 후 실행 로그 다시 기록
 * c7b3cb4 Docs: 휴대폰 화면, 폼 에러 직접 확인 화면, 설명이 들어간 Projects 화면 추가
 * 9d51662 Docs: app.js 구조와 사전평가 보완 제안 답 (19-6장)
 *   4bcb3ea Merge: feature/app-entry (사전평가 보완: JS 시작점)
@@ -75,10 +78,10 @@ $ git log --graph --oneline --all -n 60
 
 ```text
 $ git log --format=%s | sed -E 's/:.*//' | sort | uniq -c | sort -rn
+     16 Docs
      15 Feat
-     14 Docs
       7 Merge
-      5 Test
+      6 Test
       2 Fix
       2 Chore
       1 Style
@@ -89,6 +92,9 @@ $ git log --format=%s | sed -E 's/:.*//' | sort | uniq -c | sort -rn
 
 ```text
 $ git log --no-merges --format='%h %s' --shortstat -n 40 | paste - - - | sed -E 's/ +/ /g' | cut -c1-120
+a2f5e10 Docs: 비교표는 첫 화면 사진으로 줄이고, 겹치는 폼 사진 하나 삭제		 6 files changed, 7 insertions(+), 7 deletions(-)
+d2f09a1 Test: 자동 캡처에 첫 화면만 자른 사진(-top) 추가		 1 file changed, 4 insertions(+)
+a1d522e Docs: app.js 반영 후 실행 로그 다시 기록		 23 files changed, 128 insertions(+), 107 deletions(-)
 c7b3cb4 Docs: 휴대폰 화면, 폼 에러 직접 확인 화면, 설명이 들어간 Projects 화면 추가		 4 files changed, 7 insertions(+), 1 deletion(-)
 9d51662 Docs: app.js 구조와 사전평가 보완 제안 답 (19-6장)		 1 file changed, 37 insertions(+), 8 deletions(-)
 0c49445 Test: app.js가 마지막에 로드되고 모든 init을 부르는지 확인		 1 file changed, 5 insertions(+)
@@ -126,8 +132,6 @@ dc8fe2d Feat: 스크롤 애니메이션 (IntersectionObserver, threshold 0.2)		 
 30872ea Feat: 햄버거 메뉴 토글과 부드러운 스크롤		 2 files changed, 44 insertions(+)
 51e95fa Style: CSS 변수, 다크 모드 변수, 모바일 퍼스트 레이아웃		 1 file changed, 823 insertions(+)
 6eed26b Feat: 다크 모드 토글과 localStorage 저장		 2 files changed, 60 insertions(+)
-24b9f25 Feat: 시맨틱 HTML 뼈대와 섹션 6개 (Hero~Footer)		 3 files changed, 199 insertions(+)
-43ae970 Docs: README 뼈대, .gitignore, Live Server 설정		 4 files changed, 26 insertions(+)
 ```
 
 
@@ -135,7 +139,7 @@ dc8fe2d Feat: 스크롤 애니메이션 (IntersectionObserver, threshold 0.2)		 
 
 ```text
 $ git log --format='%an <%ae>' | sort | uniq -c
-     46 ilililililil4319 <jlhk722@naver.com>
+     49 ilililililil4319 <jlhk722@naver.com>
 ```
 
 - ✅ 작성자 이메일이 하나로 통일
